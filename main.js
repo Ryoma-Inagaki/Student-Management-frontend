@@ -9,14 +9,15 @@ function loadStudents() {
 
       console.log(data);
 
-      data.forEach(item => {
+      data.forEach((item, index)=> {
         const student = item.student;
         const courses = item.studentCourseList || [];
+        const displayId = index + 1;
 
         if (!courses || courses.length === 0) {
           const tr = document.createElement("tr");
           tr.innerHTML = `
-          <td>${student.id}</td>
+          <td>${displayId}</td>
           <td>${student.name}</td>
           <td>${student.email}</td>
           <td>-</td>
@@ -26,7 +27,7 @@ function loadStudents() {
           courses.forEach((course) => {
             const tr = document.createElement("tr");
             tr.innerHTML = `
-            <td>${student.id}</td>
+            <td>${displayId}</td>
             <td>${student.name}</td>
             <td>${student.email}</td>
             <td>${course.courseName}</td>
