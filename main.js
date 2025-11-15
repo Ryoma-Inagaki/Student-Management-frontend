@@ -2,22 +2,23 @@ console.log("JS動作テスト");
 
 function loadStudents() {
   fetch("http://localhost:8080/studentList")
-    .then(res => res.json())
-    .then(data => {
+    .then((res) => res.json())
+    .then((data) => {
       const tbody = document.querySelector("#student-table tbody");
       tbody.innerHTML = "";
 
       console.log(data);
 
-      data.forEach(item => {
+      data.forEach((item, index) => {
         const student = item.student;
         const courses = item.studentCourseList || [];
+        const displayId = index + 1;
 
         if (!courses || courses.length === 0) {
           const tr = document.createElement("tr");
           tr.innerHTML = `
-          <td>${student.id}</td>
-          <td>${student.name}</td>
+          <td>${displayId}</td>
+          <td><a href="detail.html?id=${student.id}">${student.name}</a></td>
           <td>${student.email}</td>
           <td>-</td>
         `;
@@ -26,8 +27,8 @@ function loadStudents() {
           courses.forEach((course) => {
             const tr = document.createElement("tr");
             tr.innerHTML = `
-            <td>${student.id}</td>
-            <td>${student.name}</td>
+            <td>${displayId}</td>
+            <td><a href="detail.html?id=${student.id}">${student.name}<a/></td>
             <td>${student.email}</td>
             <td>${course.courseName}</td>
           `;
@@ -36,7 +37,7 @@ function loadStudents() {
         }
       });
     })
-    .catch(err => console.error("API呼び出しエラー:", err));
+    .catch((err) => console.error("API呼び出しエラー:", err));
 }
 
 window.addEventListener("DOMContentLoaded", loadStudents);
